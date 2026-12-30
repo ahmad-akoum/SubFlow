@@ -1,0 +1,26 @@
+SubFlow downloads pinned offline model files from the publishers below.
+
+Parakeet TDT 0.6B v3, NVIDIA
+Brazilian Portuguese fine-tune by alexandreacff
+Sherpa-ONNX INT8 conversion by joaorura
+CC BY 4.0. NVIDIA's base weights were fine-tuned for Brazilian Portuguese, then converted and quantized by the cited publishers. SubFlow runs their released artifacts.
+https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+https://huggingface.co/alexandreacff/parakeet-tdt-v3-ptBR-30s
+https://huggingface.co/joaorura/parakeet-tdt-0.6b-v3-ptBR-sherpa-onnx-int8
+https://creativecommons.org/licenses/by/4.0/
+
+OptimaMT Portuguese to English, OptimaMT
+Derived from Helsinki-NLP OPUS-MT ROMANCE-en and the Xenova ONNX export. The Helsinki model card declares Apache 2.0. OptimaMT identifies its adapted export as CC BY 4.0. The upstream attribution and Apache 2.0 text are preserved alongside the CC BY attribution. OptimaMT adapted the merged ONNX decoder and supplied the quantized artifacts used in SubFlow.
+https://huggingface.co/OptimaMT/pt-en
+https://huggingface.co/Helsinki-NLP/opus-mt-ROMANCE-en
+https://huggingface.co/Xenova/opus-mt-ROMANCE-en
+https://www.apache.org/licenses/LICENSE-2.0
+https://creativecommons.org/licenses/by/4.0/
+
+Whisper Base, OpenAI, converted and quantized by whisper.cpp contributors. MIT.
+https://github.com/openai/whisper
+https://huggingface.co/ggerganov/whisper.cpp
+
+Silero VAD, Silero Team, converted to GGML by whisper.cpp contributors. MIT.
+https://github.com/snakers4/silero-vad
+https://huggingface.co/ggml-org/whisper-vad

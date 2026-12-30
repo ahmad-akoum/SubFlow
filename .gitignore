@@ -1,0 +1,16 @@
+.work/
+.gradle/
+.kotlin/
+.dart_tool/
+.cxx/
+.flutter-plugins-dependencies
+build/
+local.properties
+key.properties
+*.jks
+*.keystore
+.idea/
+*.iml
+*.apk
+*.bin
+android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
