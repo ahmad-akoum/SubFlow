@@ -8,7 +8,7 @@ Once the model pack is installed, speech recognition and translation run on the 
 
 ## Install and start translating
 
-When V1.0.0 is published, download the ARM64 APK and its SHA-256 checksum from this repository's **Releases** page. Compare the APK hash before opening it. Android may ask you to allow installs from the browser or file manager you used. You can turn that permission back off after installing.
+Download the signed ARM64 APK and `SHA256SUMS.txt` from the [SubFlow V1.0.0 release](https://github.com/ahmad-akoum/SubFlow/releases/tag/v1.0.0). Compare the APK's SHA-256 hash with the checksum before installing. Android may ask you to allow installs from the browser or file manager you used. You can turn that permission back off after installing.
 
 1. Use an ARM64 phone running Android 10 or later. Allow at least 1 GB of free storage for the APK and Brazilian Portuguese model pack.
 2. Open SubFlow and download the model for your selected language. Brazilian Portuguese uses 787.7 MB. The experimental Whisper pack uses 60.6 MB, including the shared voice detector.
@@ -27,7 +27,7 @@ When V1.0.0 is published, download the ARM64 APK and its SHA-256 checksum from t
 
 Android lets audio-producing apps restrict playback capture. Some players, protected streams and calls may produce no captions. Background music and overlapping voices can cause missed speech, repetitions or misleading captions. Names, numbers and negation can change in translation. Use the overlay for general understanding where mistakes are acceptable.
 
-The app targets Android 15 and requires API 29 or later and ARM64. The physical device used for controlled end-to-end testing was a OnePlus Nord CE 3 5G running Android 15. In one muted offline fixture run lasting 30 minutes and 20.9 seconds, a pre-release build produced 328 subtitle frames with zero decoder failures or queue evictions. Median latency was 5.21 seconds from speech onset or 1.89 seconds from its detected endpoint. On 16 held-out conversational excerpts per mix, fixed-window replay preserved 10 clear meanings, 7 with louder piano, and 9 with vocals. Performance and accuracy vary with the audio and hardware.
+The signed V1.0.0 APK passed a native ARM64 smoke test on a OnePlus 7T Pro running Android 12, including muted offline playback and rolling English subtitles. Earlier controlled testing used a OnePlus Nord CE 3 5G running Android 15. In one muted offline fixture run lasting 30 minutes and 20.9 seconds, a pre-release build produced 328 subtitle frames with zero decoder failures or queue evictions. Median latency was 5.21 seconds from speech onset or 1.89 seconds from its detected endpoint. On 16 held-out conversational excerpts per mix, fixed-window replay preserved 10 clear meanings, 7 with louder piano, and 9 with vocals. Performance and accuracy vary with the audio and hardware.
 
 ## Privacy and implementation
 

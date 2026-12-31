@@ -14,7 +14,7 @@ flutter build apk --release --target-platform android-arm64
 
 Check that the Whisper checkout matches `96ec4d9823e9d0211944172da35f9f29134af990`. Reuse that checkout when present. The preparation script verifies the Sherpa-ONNX AAR, ONNX Runtime AAR and SentencePiece source archive. For regular installs, models come from the app's download screen.
 
-Run `android\gradlew.bat` from the Android directory with `-Ptarget-platform=android-arm64 :app:testDebugUnitTest :app:lintDebug :app:lintRelease`. If Android lint reports `PropertyEscape` on Windows, escape the drive-letter colons in Flutter's generated `android/local.properties`. The optional `bench/Prepare-FlutterEngine.ps1` can populate a local Maven cache for the pinned Flutter Android engine if the standard Maven endpoint stalls. Its output directory is the value of `SUBFLOW_FLUTTER_MAVEN` for that build.
+From the `android` directory, run `.\gradlew.bat '-Ptarget-platform=android-arm64' :app:testDebugUnitTest :app:lintDebug :app:lintRelease`. If Android lint reports `PropertyEscape` on Windows, escape the drive-letter colons in Flutter's generated `android/local.properties`. The optional `bench/Prepare-FlutterEngine.ps1` can populate a local Maven cache for the pinned Flutter Android engine if the standard Maven endpoint stalls. Its output directory is the value of `SUBFLOW_FLUTTER_MAVEN` for that build.
 
 ## Owner-controlled signing
 
@@ -32,4 +32,4 @@ $checksum = (Get-FileHash $apkName -Algorithm SHA256).Hash.ToLowerInvariant()
 "$checksum  $apkName" | Set-Content -Encoding ascii SHA256SUMS.txt
 ```
 
-On a spare ARM64 device or an isolated ARM64 virtual device, use the signed artifact to verify install, model download, model-ready state, muted playback subtitles and stop. Android upgrades a package only when its signing identity is compatible. The developer's current personal installation uses a debug signature. A production key produces a different identity. Android would reject such an update and uninstalling the personal app would remove its private settings and models. Leave that installation in place during release verification. [Android signing](https://developer.android.com/studio/publish/app-signing) · [16 KB page support](https://developer.android.com/guide/practices/page-sizes)
+On a spare native ARM64 device, use the signed artifact to verify installation, model download and readiness, muted playback subtitles, and session cleanup. Android requires a compatible signing identity for in-place upgrades. Uninstalling a debug-signed build to install a production-signed build removes its local settings and downloaded models. Use separate test hardware to preserve existing installations. [Android signing](https://developer.android.com/studio/publish/app-signing) · [16 KB page support](https://developer.android.com/guide/practices/page-sizes)
